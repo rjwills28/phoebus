@@ -28,7 +28,6 @@ public interface XMLTags
                                FONT = "font",
                                GREEN = "green",
                                HEIGHT = "height",
-                               INHERIT_PARENT_MACROS="inherit_parent_macros",
                                MACROS = "macros",
                                NAME = "name",
                                PATH = "path",

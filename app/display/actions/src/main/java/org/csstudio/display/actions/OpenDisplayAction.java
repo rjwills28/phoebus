@@ -41,8 +41,6 @@ public class OpenDisplayAction extends ActionInfoBase {
 
     private String file;
 
-    private Boolean inheritParentMacros;
-
     public static final String OPEN_DISPLAY = "open_display";
 
     private static final Integer PRIORITY = 10;
@@ -96,7 +94,7 @@ public class OpenDisplayAction extends ActionInfoBase {
      * @param target      Where to show the display
      */
     public OpenDisplayAction(final String description, final String file, final Macros macros, final OpenDisplayAction.Target target) {
-        this(description, file, macros, target, "", true);
+        this(description, file, macros, target, "");
     }
 
     /**
@@ -105,16 +103,14 @@ public class OpenDisplayAction extends ActionInfoBase {
      * @param macros      Macros
      * @param target      Where to show the display
      * @param pane        Pane in which to open (for target==TAB)
-     * @param inheritParentMacros Should opened screen use parent screen macros
      */
-    public OpenDisplayAction(final String description, final String file, final Macros macros, final OpenDisplayAction.Target target, final String pane, final Boolean inheritParentMacros) {
+    public OpenDisplayAction(final String description, final String file, final Macros macros, final OpenDisplayAction.Target target, final String pane) {
         this.description = description;
         this.file = Objects.requireNonNull(file);
         this.macros = macros;
         this.target = target;
         this.pane = pane;
         this.type = OPEN_DISPLAY;
-        this.inheritParentMacros = inheritParentMacros;
     }
 
     public Target getTarget() {
@@ -131,10 +127,6 @@ public class OpenDisplayAction extends ActionInfoBase {
 
     public String getFile() {
         return file;
-    }
-
-    public Boolean getInheritParentMacros() {
-        return inheritParentMacros;
     }
 
 
@@ -174,14 +166,6 @@ public class OpenDisplayAction extends ActionInfoBase {
             macros = new Macros();
         }
 
-        Optional<String> inheritParentMacrosXml = XMLUtil.getChildString(actionXml, XMLTags.INHERIT_PARENT_MACROS);
-        if (inheritParentMacrosXml.isPresent()) {
-            inheritParentMacros = Boolean.valueOf(inheritParentMacrosXml.get());
-        } else {
-            // Maintain previous behaviour
-            inheritParentMacros = true;
-        }
-
         pane = XMLUtil.getChildString(actionXml, XMLTags.NAME).orElse("");
     }
 
@@ -206,9 +190,6 @@ public class OpenDisplayAction extends ActionInfoBase {
             writer.writeCharacters(pane);
             writer.writeEndElement();
         }
-        writer.writeStartElement(XMLTags.INHERIT_PARENT_MACROS);
-        writer.writeCharacters(inheritParentMacros.toString());
-        writer.writeEndElement();
     }
 
     @Override

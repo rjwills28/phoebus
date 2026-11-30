@@ -48,8 +48,7 @@ public class OpenDisplayActionHandler implements ActionHandler {
         {
             // Path to resolve, after expanding macros of action in environment of source widget
             //final Macros macros = action.getMacros(); // Not copying, just using action's macros
-            if (openDisplayActionInfo.getInheritParentMacros())
-                openDisplayActionInfo.getMacros().expandValues(sourceWidget.getEffectiveMacros());
+            openDisplayActionInfo.getMacros().expandValues(sourceWidget.getEffectiveMacros());
 
             // For display path, use the combined macros...
             expanded_path = MacroHandler.replace(new MacroOrSystemProvider(openDisplayActionInfo.getMacros()), openDisplayActionInfo.getFile());
