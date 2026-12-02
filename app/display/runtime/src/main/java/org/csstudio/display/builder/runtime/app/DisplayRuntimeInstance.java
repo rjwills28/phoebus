@@ -362,6 +362,10 @@ public class DisplayRuntimeInstance implements AppInstance
             {
                 final DisplayModel model = loadModel(monitor, info);
 
+                // Signal that the model is running in a standalone window
+                if (dock_item.getDockPane().isStandaloneWindow())
+                    model.setStandalone(true);
+
                 final Future<Void> represented = representation.submit(() -> representModel(model));
                 represented.get();
                 if (Boolean.TRUE.equals(auto_size_stage) && Preferences.auto_size_windows_on_launch)

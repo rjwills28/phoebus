@@ -24,6 +24,8 @@ public class JFXPreferences
     @Preference public static int tooltip_display_sec;
     /** make the transparent parts of symbols clickable */
     @Preference public static boolean pick_on_bounds;
+    /** Auto-scale standalone window content to fill window */
+    @Preference public static boolean auto_scale_standalone_windows;
 
     static
     {
