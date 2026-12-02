@@ -229,6 +229,10 @@ public class JFXRepresentation extends ToolkitRepresentation<Parent, Node>
             final InvalidationListener resized = prop -> handleEditorViewportChanges();
             model_root.widthProperty().addListener(resized);
             model_root.heightProperty().addListener(resized);
+        } else if (JFXPreferences.auto_scale_standalone_windows){
+            final InvalidationListener resized = prop -> handleStandaloneViewportChanges();
+            model_root.widthProperty().addListener(resized);
+            model_root.heightProperty().addListener(resized);
         }
 
         // Update background of parent when it changes or, for example,
@@ -685,6 +689,20 @@ public class JFXRepresentation extends ToolkitRepresentation<Parent, Node>
 
         // Does not consider zooming.
         widget_pane.setMinSize(show_x, show_y);
+    }
+
+    /** Handle changes in on-screen size of a standalone window */
+    private void handleStandaloneViewportChanges()
+    {
+        if (model != null && model.isStandalone()) {
+            model_root.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            model_root.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
+            double scaleX = model_root.getWidth() / (double) model.propWidth().getValue();
+            double scaleY = model_root.getHeight() / (double) model.propHeight().getValue();
+            double scale_factor = scaleX > scaleY ? scaleY : scaleX;
+            requestZoom(String.valueOf(scale_factor * 100) + " %");
+        }
     }
 
     /** Update lines that indicate model's size in edit mode */
