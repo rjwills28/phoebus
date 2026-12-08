@@ -157,6 +157,14 @@ public class DisplayRuntimeInstance implements AppInstance
             dock_pane = DockPane.getActiveDockPane();
         dock_pane.deferUntilInScene(JFXRepresentation::setSceneStyle);
 
+        // If the dockpane is a standalone window and no target/
+        // dimensions were provided then we should set it to
+        // auto-size
+        if (prefTarget == null && dock_pane.isStandaloneWindow())
+        {
+            auto_size_stage = true;
+        }
+
         representation = new DockItemRepresentation(this);
         RuntimeUtil.hookRepresentationListener(representation);
 
