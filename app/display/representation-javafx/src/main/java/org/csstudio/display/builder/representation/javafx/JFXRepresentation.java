@@ -612,7 +612,10 @@ public class JFXRepresentation extends ToolkitRepresentation<Parent, Node>
         // maybe because both X and Y scaling are set 'at once'?
 
         if (isEditMode())
+        {
             updateModelSizeIndicators();
+            updateBackground();
+        }
 
         return zoomToSet;
     }
@@ -969,8 +972,8 @@ public class JFXRepresentation extends ToolkitRepresentation<Parent, Node>
         final Color backgroundColor = new Color(background.getRed(), background.getGreen(), background.getBlue());
 
         final boolean gridVisible = isEditMode() ? model.propGridVisible().getValue() : false;
-        final int gridStepX = model.propGridStepX().getValue(),
-                  gridStepY = model.propGridStepY().getValue();
+        final int gridStepX = (int) (model.propGridStepX().getValue() * getZoom()),
+                  gridStepY = (int) (model.propGridStepY().getValue() * getZoom());
         final WidgetColor grid_rgb = model.propGridColor().getValue();
         final Color gridColor = new Color(grid_rgb.getRed(), grid_rgb.getGreen(), grid_rgb.getBlue());
 
@@ -1004,10 +1007,6 @@ public class JFXRepresentation extends ToolkitRepresentation<Parent, Node>
             ((Pane) model_root.getParent()).setBackground(bg);
         // Now make the scroll pane transparent to see the parent background
         model_root.setStyle("-fx-background: transparent; -fx-background-color: transparent; ");
-        // Also set background of content to workaround JFX bugs (https://bugs.openjdk.org/browse/JDK-8118303
-        // and https://bugs.openjdk.org/browse/JDK-8095008) where text is rendered badly inside a transparent
-        // ScrollPane.
-        widget_pane.setBackground(bg);
     }
 
     // Future for controlling the audio player
